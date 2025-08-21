@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { CdkDragDrop } from '@angular/cdk/drag-drop';
 import { AppointmentDialogComponent } from '../appointment-dialog/appointment-dialog.component';
+import { TimezonePipe } from '../shared/pipes/timezone.pipe';
 
 interface Appointment {
   uuid?: string;
@@ -30,6 +31,20 @@ export class CalendarComponent {
   selectedStartTime: string | undefined;
   weekDays: string[] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   monthDays: Date[] = [];
+  
+  // Timezone properties
+  currentTimezone: string = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  availableTimezones: string[] = [
+    'America/New_York',
+    'America/Chicago',
+    'America/Denver',
+    'America/Los_Angeles',
+    'Europe/London',
+    'Europe/Paris',
+    'Asia/Tokyo',
+    'Australia/Sydney',
+    'UTC'
+  ];
   appointments: Appointment[] = [
     {
       uuid: '00000000-0000-0000-0000-000000000001',
@@ -221,6 +236,17 @@ export class CalendarComponent {
     });
     this.generateView(this.currentView, this.viewDate);
     this.generateTimeSlots();
+  }
+
+  // Timezone methods
+  changeTimezone(timezone: string): void {
+    this.currentTimezone = timezone;
+    // Regenerate the view to reflect the new timezone
+    this.generateView(this.currentView, this.viewDate);
+  }
+
+  getCurrentTimezoneDisplay(): string {
+    return this.currentTimezone.replace('_', ' ').replace('/', ' - ');
   }
 
   generateView(view: CalendarView, date: Date) {

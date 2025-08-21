@@ -10,6 +10,9 @@ import {
 import { MatIconModule } from '@angular/material/icon';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { AppointmentDialogComponent } from '../appointment-dialog/appointment-dialog.component';
+import { TimezonePipe } from '../shared/pipes/timezone.pipe';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
 
 const routes: Routes = [{ path: '', component: CalendarComponent }];
 
@@ -23,6 +26,9 @@ const routes: Routes = [{ path: '', component: CalendarComponent }];
     MatIconModule,
     DragDropModule,
     AppointmentDialogComponent,
+    TimezonePipe,
+    MatFormFieldModule,
+    MatSelectModule,
     RouterModule.forChild(routes),
   ],
 })

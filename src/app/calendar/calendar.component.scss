@@ -193,6 +193,13 @@
     .calendar-controls {
       display: flex;
       justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timezone-selector {
+      min-width: 200px;
+      margin-left: 10px;
     }
   }
 }

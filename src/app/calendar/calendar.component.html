@@ -6,15 +6,13 @@
           class="calendar-month"
           *ngIf="currentView === 'month' || currentView === 'week'"
         >
-          {{ viewDate | date : "MMMM" }}
-          <span>{{ viewDate | date : "y" }}</span>
+          {{ viewDate | timezone:currentTimezone:'month' }}
         </h2>
         <h2 class="calendar-month" *ngIf="currentView === 'day'">
-          {{ viewDate | date : "d MMMM" }}
-          <span>{{ viewDate | date : "y" }}</span>
+          {{ viewDate | timezone:currentTimezone:'day' }}
         </h2>
         <span class="calendar-dayname" *ngIf="currentView === 'day'">
-          {{ viewDate | date : "EEEE" }}
+          {{ viewDate | timezone:currentTimezone:'day' }}
         </span>
       </div>
       <mat-button-toggle-group
@@ -66,6 +64,14 @@
         >
           Add Appointment
         </button>
+        <mat-form-field appearance="outline" class="timezone-selector">
+          <mat-label>Timezone</mat-label>
+          <mat-select [(value)]="currentTimezone" (selectionChange)="changeTimezone($event.value)">
+            <mat-option *ngFor="let timezone of availableTimezones" [value]="timezone">
+              {{ timezone.replace('_', ' ').replace('/', ' - ') }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
       </div>
     </div>
 
